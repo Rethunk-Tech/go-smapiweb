@@ -159,12 +159,9 @@ func FuzzUpdateAnswer(f *testing.F) {
 
 // FuzzWebURL holds that a kept link is an http(s) address a URL handler can open.
 func FuzzWebURL(f *testing.F) {
-	f.Add("https://example.com/x")
-	f.Add("\thttp://example.com\n")
-	f.Add("javascript:alert(1)")
-	f.Add("file:///etc/passwd")
-	f.Add("https://")
-	f.Add("//example.com")
+	for raw := range webURLCases {
+		f.Add(raw)
+	}
 	f.Fuzz(func(t *testing.T, raw string) {
 		mustWebURL(t, webURL(raw))
 	})

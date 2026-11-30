@@ -22,12 +22,14 @@ func TestUploadLogRefusesAnAbsoluteRedirectToAnotherSite(t *testing.T) {
 	}
 }
 
+var webURLCases = map[string]string{
+	"https://example.com/x": "https://example.com/x", "\thttp://example.com\n": "http://example.com",
+	"javascript:alert(1)": "", "file:///etc/passwd": "", "https://": "", "//example.com": "", "": "",
+}
+
 func TestWebURLKeepsOnlyHTTPAddresses(t *testing.T) {
 	t.Parallel()
-	for raw, want := range map[string]string{
-		"https://example.com/x": "https://example.com/x", "\thttp://example.com\n": "http://example.com",
-		"javascript:alert(1)": "", "file:///etc/passwd": "", "https://": "", "//example.com": "", "": "",
-	} {
+	for raw, want := range webURLCases {
 		if got := webURL(raw); got != want {
 			t.Errorf("webURL(%q) = %q, want %q", raw, got, want)
 		}
