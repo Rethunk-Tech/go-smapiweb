@@ -4,11 +4,6 @@
 compatibility list and the StardewModDataset. Any Go program around Stardew can import it. It imports no consumer
 package, no UI framework and no data-folder code, and it holds no disk state.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - **Stateless.** No cache, TTL, build stamp, cross-call backoff or logging. Staleness is policy that changes often and
