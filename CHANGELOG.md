@@ -6,6 +6,8 @@ Notable changes to `go-smapiweb`. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-15
+
 ### Changed
 
 - Dependencies updated (go-httpkit 0.3.3, go-lenientjson 0.2.1, go-semverish 0.3.2, go-safefs 0.10.1).
