@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/Rethunk-Tech/go-httpkit v0.3.3
+	github.com/Rethunk-Tech/go-httpkit v0.3.4
 	github.com/Rethunk-Tech/go-lenientjson v0.2.1
 	github.com/Rethunk-Tech/go-semverish v0.3.2
 )
